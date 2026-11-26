@@ -89,11 +89,14 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
 .u{text-decoration:underline;text-decoration-color:var(--magenta-ink);text-decoration-thickness:2px;text-underline-offset:.2em}
 .shout .mag{color:var(--magenta)}
 .strip a{color:var(--magenta-ink)}
-.kind{margin-top:clamp(1.25rem,3vw,2.25rem)}
+.strip.kind{margin-top:clamp(1.25rem,3vw,2.25rem);background:var(--magenta);color:#fff;font-family:var(--poster);font-weight:800;
+  text-transform:uppercase;letter-spacing:.035em;font-size:clamp(1.5rem,3.7vw,2.5rem);line-height:1;padding:.32em .55em .26em}
 
 .pitch{position:relative;margin-top:clamp(3rem,9vw,7.5rem);--step:clamp(.5rem,5vw,4.5rem)}
 .pitch .s-stars{right:-6%;top:-1.5rem;width:clamp(10rem,36vw,27rem);aspect-ratio:1000/490;transform:rotate(-4deg);
   clip-path:polygon(0 12%,100% 0,96% 88%,40% 100%,6% 74%)}
+.pitch .s-isles{left:-7%;top:17%;width:clamp(9rem,31vw,23rem);aspect-ratio:900/688;transform:rotate(-6deg);
+  clip-path:polygon(4% 9%,70% 0,100% 30%,90% 96%,28% 100%,0 60%)}
 .pitch .s-dunes{right:-2%;bottom:2rem;width:clamp(9rem,30vw,22rem);aspect-ratio:900/688;transform:rotate(7deg);
   clip-path:polygon(10% 0,92% 7%,100% 62%,63% 100%,0 80%)}
 /* a grid laid over ground that did not ask for one */
@@ -115,6 +118,8 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
 
 /* the two plates */
 .plates{position:relative;margin-top:clamp(4rem,11vw,9rem)}
+.plates .s-sky{right:-5%;top:-7.5rem;width:clamp(9rem,29vw,21rem);aspect-ratio:900/688;transform:rotate(8deg);
+  clip-path:polygon(0 18%,55% 0,100% 22%,93% 100%,18% 88%)}
 .insets{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,3.5vw,3rem);margin-top:1.25rem}
 .inset{min-width:0;background:var(--bone);color:var(--ink);display:flex;flex-direction:column;transform:rotate(var(--r,0deg));
   padding:clamp(.5rem,1.2vw,.8rem)}
@@ -140,6 +145,8 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
 .end{position:relative;margin-top:clamp(4rem,11vw,9rem);min-height:clamp(14rem,34vw,24rem)}
 .end .s-coast{right:-5%;bottom:-1rem;width:clamp(12rem,44vw,34rem);aspect-ratio:900/600;transform:rotate(-3deg);
   clip-path:polygon(6% 0,100% 10%,95% 100%,22% 94%,0 55%)}
+.end .s-valley{left:-8%;top:-6.5rem;width:clamp(9rem,32vw,24rem);aspect-ratio:900/688;transform:rotate(4deg);
+  clip-path:polygon(8% 0,96% 12%,100% 78%,52% 100%,0 70%)}
 .end .strip{max-width:min(100%,30em)}
 
 @media (max-width:46rem){
@@ -173,11 +180,12 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
       <span class="word" aria-hidden="true"><i>Cartographia</i><i>Cartographia</i><i>Cartographia</i></span>
     </h1>
     <span class="works" aria-hidden="true">Works</span>
-    <p class="strip news small kind" style="--r:.8deg"><span lang="en">Independent game studio</span><span lang="es">Estudio independiente de videojuegos</span></p>
+    <p class="strip kind" style="--r:.8deg"><span lang="en">Independent game studio</span><span lang="es">Estudio independiente de videojuegos</span></p>
   </header>
 
   <section class="pitch" lang="en">
     <div class="scrap s-stars"><img src="assets/img/cw-frag-stars.png" alt=""></div>
+    <div class="scrap s-isles"><img src="assets/img/cw-frag-isles.png" alt=""></div>
     <div class="grid"></div>
     <p class="strip big" style="--r:-.7deg">Games are <b class="box">systems</b>. Fundamentally.</p>
     <p class="strip news" style="--r:.6deg;--x:var(--step)">And systems are made of <b class="box">language</b>. Not merely words, but <b class="k">distinctions</b>.</p>
@@ -193,6 +201,7 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
 
   <section class="pitch" lang="es">
     <div class="scrap s-stars"><img src="assets/img/cw-frag-stars.png" alt=""></div>
+    <div class="scrap s-isles"><img src="assets/img/cw-frag-isles.png" alt=""></div>
     <div class="grid"></div>
     <p class="strip big" style="--r:-.7deg">Los juegos son <b class="box">sistemas</b>. Fundamentalmente.</p>
     <p class="strip news" style="--r:.6deg;--x:var(--step)">Y los sistemas están hechos de <b class="box">lenguaje</b>. No solo de palabras, sino de <b class="k">distinciones</b>.</p>
@@ -207,6 +216,7 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
   </section>
 
   <section class="plates">
+    <div class="scrap s-sky"><img src="assets/img/cw-frag-sky.png" alt=""></div>
     <p class="strip neg small" style="--r:-.8deg"><span lang="en">Two maps in progress</span><span lang="es">Dos mapas en curso</span></p>
     <div class="insets">
       <article class="inset" style="--r:-.5deg">
@@ -269,6 +279,7 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
   </section>
 
   <footer class="end">
+    <div class="scrap s-valley"><img src="assets/img/cw-frag-valley.png" alt=""></div>
     <div class="scrap s-coast"><img src="assets/img/cw-frag-coast.png" alt=""></div>
     <p class="strip news small" style="--r:.5deg">
       <span lang="en">Cartographia Works is a human–machine collaboration. Tomás Becerra writes, designs and directs. Claude, an AI model made by Anthropic, handles the technical implementation and argues back about the worlds.</span>
