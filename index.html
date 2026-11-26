@@ -411,9 +411,9 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
   set(saved||((navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en'),false);
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set,true)})});
 
-  /* motion: on unless the system asks for less; the Drift button overrides, and is remembered */
+  /* motion: on by default for everyone; the Drift button turns it off */
   var mpref=null;try{mpref=localStorage.getItem('cw-motion')}catch(e){}
-  var moving=mpref?mpref==='on':!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var moving=mpref?mpref!=='off':true;  /* always drifting on arrival; the button stops it and that choice is remembered */
   var drift=document.querySelector('.drift');
   function setMotion(on,save){
     moving=on;root.classList.toggle('still',!on);drift.setAttribute('aria-pressed',String(on));
