@@ -167,7 +167,23 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
 .ctl button{font-family:var(--poster);font-weight:800;font-size:1.5rem;line-height:1;color:var(--bone);background:var(--ink);border:0;
   width:3rem;height:2.75rem;cursor:pointer}
 .ctl button:disabled{background:none;color:#aaa392;outline:1px solid #aaa392;outline-offset:-1px;cursor:default}
-.ctl .count{font-style:italic;font-size:.9375rem}
+.ctl .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:.1rem;padding:0 .4rem}
+.ctl .dots button{width:1.4rem;height:1.6rem;padding:0;background:none;outline:0;display:grid;place-items:center}
+.ctl .dots button::before{content:"";width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid var(--ink);transition:background .2s,transform .2s}
+.ctl .dots button[aria-current="true"]::before{background:var(--magenta-ink);border-color:var(--magenta-ink);transform:scale(1.3)}
+.ctl .dots button:focus-visible{outline:2px solid var(--magenta-ink);outline-offset:-2px}
+/* "distinctions*": a footnote you can touch */
+.dist{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted var(--magenta-ink);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.ast{color:var(--magenta);font-family:var(--poster);font-weight:900;font-size:1.35em;line-height:0;vertical-align:-.05em;margin-left:.04em;display:inline-block}
+.dist .ast{animation:ast 2.6s ease-in-out infinite}
+html.still .dist .ast{animation:none}
+@keyframes ast{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(30deg) scale(1.18)}}
+.dist[aria-expanded="true"] .ast{animation:none;transform:rotate(45deg) scale(1.15)}
+.dnote{position:absolute;z-index:8;margin:0;width:min(23rem,calc(100vw - 2rem));background:var(--ink);color:var(--bone);
+  border:1px solid var(--magenta);padding:.55rem .8rem .5rem;font-style:italic;font-size:clamp(.9688rem,1.45vw,1.125rem);line-height:1.4;
+  transform:rotate(-1.2deg);box-shadow:.35rem .35rem 0 rgba(196,24,122,.35)}
+.dnote cite{font-style:normal;font-weight:700;color:#EC5AAB}
+.dnote .ast{font-style:normal;margin:0 .15em 0 0}
 .inset .body{padding:clamp(.9rem,2vw,1.4rem) clamp(.4rem,1.2vw,.8rem) clamp(.6rem,1.4vw,1rem);display:flex;flex-direction:column;gap:.8rem;flex:1}
 .inset h2{margin:0;font-family:var(--poster);font-weight:900;text-transform:uppercase;font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:.9}
 .inset p{margin:0}
@@ -288,7 +304,8 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
     <div class="scrap s-isles"><img src="assets/img/cw-frag-isles.webp" alt=""></div>
     <div class="grid"></div>
     <p class="strip big" style="--r:-.7deg">Games are <b class="box">systems</b>. Fundamentally.</p>
-    <p class="strip news" style="--r:.6deg;--x:var(--step)">And systems are made of <b class="box">language</b>. Not merely words, but <b class="k">distinctions</b>.</p>
+    <p class="strip news" style="--r:.6deg;--x:var(--step)">And systems are made of <b class="box">language</b>. Not merely words, but <button type="button" class="dist" aria-expanded="false" aria-controls="dnote"><b class="k">distinctions</b><span class="ast" aria-hidden="true">*</span></button>.</p>
+    <p class="dnote" id="dnote" hidden><span class="ast" aria-hidden="true">*</span> To see exactly what we mean by this, start with <cite>Laws of Form</cite> by G.&nbsp;Spencer-Brown.</p>
     <p class="strip" style="--r:-.3deg;--x:calc(var(--step)*2)">Perhaps this is all we ever do: impose distinctions upon an experience that <em class="u">refuses</em> to be neatly divided. We call them rules, meanings, identities, borders. We call the resulting constructions <b class="box"><em>maps</em></b>.</p>
     <p class="strip neg" style="--r:.9deg;--x:calc(var(--step)*.5)">Cartographia Works is an attempt to draw a few. Not the most precise, certainly not the <em>truest</em>.</p>
     <p class="strip news" style="--r:-.5deg;--x:calc(var(--step)*1.5)">But what <em>is</em> a map, after all? Coordinates, we tend to say. But those require <b class="k">a world</b> in which position has meaning.</p>
@@ -335,7 +352,7 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
         </div>
         <div class="ctl">
           <button type="button" data-dir="-1" aria-label="Previous image">‹</button>
-          <span class="count" aria-live="polite">1 / 4</span>
+          <div class="dots" role="group" aria-label="Images"></div>
           <button type="button" data-dir="1" aria-label="Next image">›</button>
         </div>
         <div class="body">
@@ -366,7 +383,7 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
         </div>
         <div class="ctl">
           <button type="button" data-dir="-1" aria-label="Previous image">‹</button>
-          <span class="count" aria-live="polite">1 / 9</span>
+          <div class="dots" role="group" aria-label="Images"></div>
           <button type="button" data-dir="1" aria-label="Next image">›</button>
         </div>
         <div class="body">
@@ -442,11 +459,29 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
     document.querySelectorAll('.strip,.shout,.inset,.scrap,.fornow').forEach(function(el){io.observe(el)});
   }
 
+  (function(){  /* distinctions* : the note slides out under the word, kept inside the screen */
+    var btn=document.querySelector('.dist'),note=document.getElementById('dnote');if(!btn||!note)return;
+    var box=note.offsetParent||note.parentNode;
+    function place(){
+      var p=note.parentNode.getBoundingClientRect(),b=btn.getBoundingClientRect(),w=note.offsetWidth,vw=document.documentElement.clientWidth;
+      var x=Math.max(12,Math.min(b.left,vw-w-12));
+      note.style.left=(x-p.left)+'px';note.style.top=(b.bottom-p.top+10)+'px';
+    }
+    function set(open){btn.setAttribute('aria-expanded',String(open));note.hidden=!open;if(open)place()}
+    btn.addEventListener('click',function(e){e.stopPropagation();set(note.hidden)});
+    note.addEventListener('click',function(e){e.stopPropagation()});
+    document.addEventListener('click',function(){if(!note.hidden)set(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!note.hidden){set(false);btn.focus()}});
+    window.addEventListener('resize',function(){if(!note.hidden)place()});
+  })();
+
   document.querySelectorAll('.inset').forEach(function(card){
-    var s=card.querySelector('.slides'),n=s.children.length,count=card.querySelector('.count'),
+    var s=card.querySelector('.slides'),n=s.children.length,dots=card.querySelector('.dots'),
         prev=card.querySelector('[data-dir="-1"]'),next=card.querySelector('[data-dir="1"]');
     function at(){return Math.round(s.scrollLeft/s.clientWidth)}
-    function show(){count.textContent=(at()+1)+' / '+n}
+    for(var k=0;k<n;k++){(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Image '+(k+1)+' of '+n);
+      b.addEventListener('click',function(){s.scrollTo({left:k*s.clientWidth})});dots.appendChild(b)})(k)}
+    function show(){var i=at();Array.prototype.forEach.call(dots.children,function(b,j){b.setAttribute('aria-current',String(j===i))})}
     function go(d){var i=(at()+d+n)%n;s.scrollTo({left:i*s.clientWidth})}  /* past the last, back to the first (and the other way) */
     prev.addEventListener('click',function(){go(-1)});next.addEventListener('click',function(){go(1)});
     s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
