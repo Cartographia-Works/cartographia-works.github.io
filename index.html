@@ -8,6 +8,13 @@
 <meta property="og:title" content="Cartographia Works">
 <meta property="og:description" content="Independent game studio. Two maps in progress: Outer Justice and Kingdom of None.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://cartographia-works.github.io/">
+<meta property="og:image" content="https://cartographia-works.github.io/assets/img/cw-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cartographia Works: the name printed in cyan, magenta and yellow, beside a compass rose with a question mark for north.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cartographia-works.github.io/">
 <meta name="theme-color" content="#0C0B0A">
 <link rel="icon" href="assets/img/cw-rose.svg" type="image/svg+xml">
 <style>
@@ -439,8 +446,8 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
     var s=card.querySelector('.slides'),n=s.children.length,count=card.querySelector('.count'),
         prev=card.querySelector('[data-dir="-1"]'),next=card.querySelector('[data-dir="1"]');
     function at(){return Math.round(s.scrollLeft/s.clientWidth)}
-    function show(){var i=at();count.textContent=(i+1)+' / '+n;prev.disabled=i<=0;next.disabled=i>=n-1}
-    function go(d){var i=Math.max(0,Math.min(n-1,at()+d));s.scrollTo({left:i*s.clientWidth})}
+    function show(){count.textContent=(at()+1)+' / '+n}
+    function go(d){var i=(at()+d+n)%n;s.scrollTo({left:i*s.clientWidth})}  /* past the last, back to the first (and the other way) */
     prev.addEventListener('click',function(){go(-1)});next.addEventListener('click',function(){go(1)});
     s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
     var t;s.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(show,60)},{passive:true});
