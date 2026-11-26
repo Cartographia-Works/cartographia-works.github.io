@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outer Justice</title>
+<meta name="description" content="Outer Justice is a judicial simulator in deep space by Cartographia Works. Demo coming soon to Google Play.">
+<meta property="og:title" content="Outer Justice">
+<meta property="og:description" content="A judicial simulator in deep space. Demo coming soon to Google Play.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B0D0F">
+<style>
+/* The page follows the game's own rules (docs/22): text sits on glass, paper or a flat plate, never on a picture;
+   vermilion is for what binds, amber for time, relay cyan for Ius; the fonts are the ones the game ships with. */
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(../assets/fonts/ChakraPetch-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Departure Mono";font-display:swap;src:url(../assets/fonts/DepartureMono-Regular.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-display:swap;src:url(../assets/fonts/IBMPlexMono-Regular.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:400;font-display:swap;src:url(../assets/fonts/IBMPlexSansCondensed-Regular.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:600;font-display:swap;src:url(../assets/fonts/IBMPlexSansCondensed-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-weight:400;font-display:swap;src:url(../assets/fonts/IBMPlexSerif-Regular.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-weight:600;font-display:swap;src:url(../assets/fonts/IBMPlexSerif-SemiBold.woff2) format("woff2")}
+
+:root{
+  --void:#0B0D0F; --concrete:#1C1D1F; --concrete-2:#3A3C3F; --concrete-3:#8C8F91;
+  --phosphor:#E7E2D6; --vermilion:#D2432B; --cyan:#6FB4C2; --amber:#D9A23A;
+  --brass-1:#5C3F1B; --brass-2:#8E6529; --brass-3:#C08F42; --brass-4:#E7C27A;
+  --paper:#E8DCC0; --paper-2:#D3C39F; --ink:#24180D; --ink-2:#5A4632;
+  --glass:#0A1E17; --glass-2:#12362A; --tube:#9FEFCB; --tube-dim:#4E9C7E;
+  --title:"Chakra Petch","Arial Narrow",sans-serif;
+  --pixel:"Departure Mono","IBM Plex Mono",monospace;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --sans:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+  --serif:"IBM Plex Serif",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--phosphor);font-family:var(--sans);font-size:1.125rem;line-height:1.5}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--cyan);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+html[data-lang="en"] [lang="es"],html[data-lang="es"] [lang="en"]{display:none}
+.wrap{max-width:70rem;margin:0 auto;padding:0 clamp(1rem,3.5vw,2.5rem)}
+.px{image-rendering:pixelated}
+
+/* engraved labels, as on the game's plates */
+.engraved{font-family:var(--pixel);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* a flat plate: concrete face, brass edge, a lit top line */
+.plate{background:var(--concrete);border:2px solid var(--brass-2);box-shadow:inset 0 2px 0 var(--brass-1),0 4px 0 #000}
+
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 0}
+.bar a{font-family:var(--sans);font-weight:600;color:var(--phosphor);text-decoration:none;border-bottom:1px solid var(--concrete-2)}
+.bar a:hover{border-color:var(--cyan)}
+.langs{display:flex;gap:.25rem}
+.langs button{font-family:var(--pixel);font-size:.8125rem;letter-spacing:.08em;color:var(--concrete-3);background:none;
+  border:2px solid transparent;padding:.35rem .6rem;min-height:2.25rem;cursor:pointer}
+.langs button[aria-pressed="true"]{color:var(--phosphor);border-color:var(--concrete-2);background:var(--concrete)}
+
+/* hero: the room, then the plate under it */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1rem,2.5vw,2rem);align-items:stretch;margin-top:.5rem}
+.hero .name{padding:clamp(1.25rem,3vw,2.25rem);display:flex;flex-direction:column;gap:1rem;justify-content:center}
+.hero .emblem{width:clamp(6rem,12vw,9rem);margin-left:-1rem;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+h1{margin:0;font-family:var(--title);font-weight:600;font-size:clamp(2.6rem,6.2vw,4.5rem);line-height:.95;letter-spacing:.01em}
+.hero .pitch{margin:0;font-size:clamp(1.1875rem,2vw,1.4375rem);line-height:1.35;max-width:22em}
+.soon{margin:0;color:var(--amber);display:flex;align-items:center;gap:.6rem}
+.soon::before{content:"";width:.6rem;height:.6rem;background:var(--amber);flex:none}
+.hero .room{border:2px solid var(--concrete-2);background:#000;display:flex}
+.hero .room img{width:100%;object-fit:cover}
+
+section{margin-top:clamp(3rem,8vw,6rem)}
+h2{margin:0 0 1.25rem;font-family:var(--title);font-weight:600;font-size:clamp(1.5rem,3vw,2.125rem);line-height:1.1}
+
+/* the cold open: paper for what is said in the room, the tube for Ius */
+.open{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1rem,2.5vw,2rem);align-items:end}
+.paper{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.125rem;line-height:1.68;
+  padding:clamp(1.5rem,4vw,3rem);border:2px solid var(--paper-2);box-shadow:0 4px 0 #000;
+  background-image:linear-gradient(transparent calc(100% - 1px),rgba(90,70,50,.14) calc(100% - 1px));background-size:100% 1.68em;
+  background-position:0 clamp(1.5rem,4vw,3rem)}
+.paper p{margin:0 0 1.68em;max-width:34em}
+.paper p:last-child{margin-bottom:0}
+.paper .said{font-style:italic}
+.tube{background:var(--glass);border:2px solid var(--brass-2);border-radius:14px;box-shadow:inset 0 0 0 4px #000,inset 0 0 36px var(--glass-2),0 4px 0 #000;
+  padding:1.25rem 1.4rem 1.5rem;font-family:var(--mono);color:var(--tube);position:relative;overflow:hidden}
+.tube::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.22) 2px 4px);pointer-events:none}
+.tube .who{color:var(--tube-dim);margin:0 0 .9rem;padding-bottom:.6rem;border-bottom:1px solid var(--tube-dim)}
+.tube .line{margin:0;font-size:clamp(1.25rem,2.4vw,1.625rem);min-height:1.5em}
+.tube .cursor{display:inline-block;width:.6em;height:1.05em;background:var(--tube);vertical-align:-.15em;margin-left:.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.open .after{font-family:var(--serif);font-style:italic;color:var(--concrete-3);margin:.75rem 0 0;font-size:1rem}
+.note{font-size:.9375rem;color:var(--concrete-3);margin:.9rem 0 0}
+
+/* the desk: three plates */
+.desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
+.desk .plate{padding:1.4rem 1.4rem 1.6rem}
+.desk h3{margin:0 0 .6rem;font-family:var(--sans);font-weight:600;font-size:1.3125rem;line-height:1.2}
+.desk p{margin:0;color:#CFCABF}
+
+/* screens */
+.screens{display:grid;gap:clamp(1.25rem,3vw,2rem)}
+.screens figure{margin:0}
+.screens img{width:100%;border:2px solid var(--concrete-2);background:#000}
+.screens figcaption{margin-top:.6rem;color:var(--concrete-3)}
+
+/* the world, in Ius's voice */
+.world{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1rem,2.5vw,2rem);align-items:start}
+.world .relay{border-left:2px solid var(--cyan);padding:.25rem 0 .25rem 1.25rem;font-family:var(--mono);color:var(--cyan);font-size:1.0625rem;line-height:1.6}
+.world .relay p{margin:0 0 1em;max-width:36em}
+.world .relay p:last-child{margin:0}
+.world .book{background:var(--paper);color:var(--ink);font-family:var(--serif);padding:1.4rem 1.5rem;border:2px solid var(--paper-2);box-shadow:0 4px 0 #000}
+.world .book p{margin:0}
+.world .book .seal{display:inline-block;margin-bottom:.7rem;color:#B3261E;border:2px solid #B3261E;padding:.15rem .5rem;font-weight:600;font-size:.9375rem;transform:rotate(-2deg)}
+
+/* footer plate */
+footer{margin:clamp(3rem,8vw,6rem) 0 2.5rem}
+footer .plate{padding:1.5rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem 2.5rem}
+footer dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;align-content:start}
+footer dt{color:var(--concrete-3)}
+footer dd{margin:0}
+footer p{margin:0 0 .8rem;color:#CFCABF;font-size:1rem}
+footer p:last-child{margin:0}
+
+@media (max-width:52rem){
+  .hero,.open,.world,footer .plate{grid-template-columns:minmax(0,1fr)}
+  .hero .room{order:-1}
+  .desk{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.tube .cursor{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <a href="../">Cartographia Works</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="name plate">
+      <img class="emblem" src="../assets/img/oj-emblem.webp" width="520" height="520" alt="">
+      <h1>Outer Justice</h1>
+      <p class="pitch">
+        <span lang="en">A judicial simulator in deep space. Justice is blind. It is also behind schedule.</span>
+        <span lang="es">Un simulador judicial en el espacio profundo. La justicia es ciega. También va atrasada.</span>
+      </p>
+      <p class="soon engraved">
+        <span lang="en">Demo coming soon to Play Store</span>
+        <span lang="es">Demo próximamente en Play Store</span>
+      </p>
+    </div>
+    <div class="room">
+      <img class="px" src="../assets/img/oj-tribunal.webp" width="1185" height="541" alt="The tribunal seen from the judge's desk: a green lamp, a gavel, scattered files and a closed book in front; empty benches and a stone figure holding scales beyond.">
+    </div>
+  </header>
+
+  <section aria-labelledby="open-h">
+    <h2 id="open-h"><span lang="en">Central Astrea, before the hearing</span><span lang="es">Central Astrea, antes de la audiencia</span></h2>
+    <div class="open">
+      <div class="paper" lang="en-GB">
+        <p>“You can’t hold a computer accountable.” Amparo Duncan was clearly not happy with the way things were turning out. “They must stay out of management decisions.”</p>
+        <p>“IUS has never breached protocol in that regard. In fact...”</p>
+        <p>“Enough of you, both. Now, bring them in.”</p>
+      </div>
+      <div>
+        <div class="tube" id="tube">
+          <p class="who engraved">IUS</p>
+          <p class="line"><span id="typed" data-text="Yes, your honour.">Yes, your honour.</span><span class="cursor" aria-hidden="true"></span></p>
+        </div>
+        <p class="after" lang="en-GB">Said the interface.</p>
+      </div>
+    </div>
+    <p class="note" lang="es">El texto de apertura se muestra en su inglés original.</p>
+  </section>
+
+  <section aria-labelledby="desk-h">
+    <h2 id="desk-h"><span lang="en">The desk</span><span lang="es">El escritorio</span></h2>
+    <div class="desk">
+      <div class="plate">
+        <h3><span lang="en">The pile</span><span lang="es">La pila</span></h3>
+        <p>
+          <span lang="en">Not one case a day: every case you can reach, out of all that arrive. Which ones wait is also a ruling. Nobody will ask you to sign that one.</span>
+          <span lang="es">No es una causa por día: son todas las que alcances, de todas las que llegan. Cuáles esperan también es un fallo. Ese nadie te pedirá que lo firmes.</span>
+        </p>
+      </div>
+      <div class="plate">
+        <h3><span lang="en">The procedure</span><span lang="es">El procedimiento</span></h3>
+        <p>
+          <span lang="en">The first week asks only whether the case is yours to hear. Later weeks add arguments, briefs and evidence, and ask harder things. The form never changes. That is what makes it a form.</span>
+          <span lang="es">La primera semana solo pregunta si la causa te corresponde. Las siguientes suman alegatos, informes y pruebas, y preguntan cosas más difíciles. La forma nunca cambia. Por eso es una forma.</span>
+        </p>
+      </div>
+      <div class="plate">
+        <h3><span lang="en">The hall</span><span lang="es">El Hall</span></h3>
+        <p>
+          <span lang="en">On weekends the files stop and the world gets its turn. Ius and Amparo Duncan will each explain it to you. The explanations do not match. Both are given in good faith.</span>
+          <span lang="es">Los fines de semana los expedientes se detienen y le toca al mundo. Ius y Amparo Duncan te lo explicarán, cada uno por su lado. Las explicaciones no coinciden. Las dos se dan de buena fe.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="screens-h">
+    <h2 id="screens-h"><span lang="en">From the current build</span><span lang="es">Del build actual</span></h2>
+    <div class="screens">
+      <figure>
+        <img class="px" src="../assets/img/oj-case.webp" width="1568" height="706" loading="lazy" alt="A case file open on the Trial tab: Ius's brief on a green tube at the left, and the two parties' arguments on paper under a brass balance.">
+        <figcaption class="engraved"><span lang="en">A case file: Ius’s brief and both arguments (Spanish build)</span><span lang="es">Un expediente: el brief de Ius y los dos alegatos</span></figcaption>
+      </figure>
+      <figure>
+        <img class="px" src="../assets/img/oj-hall.webp" width="1600" height="720" loading="lazy" alt="The Hall: Ius, a small tracked robot with a tube screen, beside a door; Amparo reading at a desk stacked with books; stars drifting past wide windows.">
+        <figcaption class="engraved"><span lang="en">The Hall: Ius by the door, Amparo at her books</span><span lang="es">El Hall: Ius junto a la puerta, Amparo entre sus libros</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="world-h">
+    <h2 id="world-h">Horus B-52</h2>
+    <div class="world">
+      <div class="relay">
+        <p>
+          <span lang="en">One system between two stars: the Forge, large, and the Glint, nearly spent.</span>
+          <span lang="es">Un sistema entre dos estrellas: la Fragua, grande, y el Destello, casi consumido.</span>
+        </p>
+        <p>
+          <span lang="en">Three powers, a monopoly, a union, a security company that outgrew its clients, and the machines that keep the lights on. The tribunal sits in the exclusion zone between them. They all still come. It is the one thing they do together.</span>
+          <span lang="es">Tres potencias, un monopolio, un sindicato, una empresa de seguridad que superó a sus clientes, y las máquinas que mantienen todo encendido. El tribunal está en la zona de exclusión, entre todos. Todos siguen compareciendo. Es lo único que hacen juntos.</span>
+        </p>
+        <p>
+          <span lang="en">Nobody in Horus quite remembers what the names of its places mean. The places answer to them anyway.</span>
+          <span lang="es">Nadie en Horus recuerda bien qué significan los nombres de sus lugares. Los lugares responden igual.</span>
+        </p>
+      </div>
+      <div class="book">
+        <span class="seal"><span lang="en">The Code</span><span lang="es">El Código</span></span>
+        <p>
+          <span lang="en">Paper is hardly used in Horus; in Nyx, books are for making fire. The Code is printed on paper anyway, as a declaration of solidity. It sits at your right hand.</span>
+          <span lang="es">En Horus el papel casi no se usa; en Nyx, los libros sirven para hacer fuego. El Código está impreso en papel de todos modos, como declaración de solidez. Está a tu derecha.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="plate">
+      <dl>
+        <dt><span lang="en">Platform</span><span lang="es">Plataforma</span></dt>
+        <dd><span lang="en">Android first, on Google Play</span><span lang="es">Primero Android, en Google Play</span></dd>
+        <dt><span lang="en">Languages</span><span lang="es">Idiomas</span></dt>
+        <dd><span lang="en">Spanish and English</span><span lang="es">Español e inglés</span></dd>
+        <dt><span lang="en">Engine</span><span lang="es">Motor</span></dt>
+        <dd>Godot 4</dd>
+        <dt><span lang="en">Status</span><span lang="es">Estado</span></dt>
+        <dd><span lang="en">In development since November 2025</span><span lang="es">En desarrollo desde noviembre de 2025</span></dd>
+      </dl>
+      <div>
+        <p>
+          <span lang="en">Outer Justice is made by <a href="../">Cartographia Works</a>. Written, designed and directed by Tomás Becerra; built with Claude. The images are generated with AI tools from his sketches and reduced to the game’s pixel grid.</span>
+          <span lang="es">Outer Justice es un juego de <a href="../">Cartographia Works</a>. Escrito, diseñado y dirigido por Tomás Becerra; construido con Claude. Las imágenes se generan con herramientas de IA a partir de sus bocetos y se reducen a la grilla de píxeles del juego.</span>
+        </p>
+        <p><span lang="en">Write to</span><span lang="es">Escribir a</span> <a href="mailto:tomas22becerra@gmail.com">tomas22becerra@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var root=document.documentElement,btns=document.querySelectorAll('.langs button');
+  function set(l,save){
+    root.setAttribute('data-lang',l);root.setAttribute('lang',l);
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
+    if(save){try{localStorage.setItem('cw-lang',l)}catch(e){}}
+  }
+  var saved=null;try{saved=localStorage.getItem('cw-lang')}catch(e){}
+  set(saved||((navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en'),false);
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set,true)})});
+
+  /* Ius types at 60 letters a second, as in the game. One moment, once. */
+  var el=document.getElementById('typed'),tube=document.getElementById('tube');
+  if(!el||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var text=el.dataset.text;el.textContent='';
+  var io=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting)return;io.disconnect();
+    var i=0;setTimeout(function tick(){el.textContent=text.slice(0,++i);if(i<text.length)setTimeout(tick,1000/60)},700);
+  },{threshold:.8});
+  io.observe(tube);
+})();
+</script>
+</body>
+</html>

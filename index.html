@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartographia Works</title>
+<meta name="description" content="Cartographia Works is an independent game studio. Two maps in progress: Outer Justice and Kingdom of None.">
+<meta property="og:title" content="Cartographia Works">
+<meta property="og:description" content="Independent game studio. Two maps in progress: Outer Justice and Kingdom of None.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0C0B0A">
+<style>
+/* A collage. The ground is unsurveyed: contour lines of nothing in particular. Everything legible is something
+   cut out and pasted onto it: strips of printed text, photocopied scraps of the studio's own maps, a grid laid
+   over ground that did not ask for one. Magenta is the navigator's overprint. */
+@font-face{font-family:"Big Shoulders Display";font-weight:100 900;font-display:swap;
+  src:url(assets/fonts/big-shoulders-display-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-weight:400;font-display:swap;
+  src:url(assets/fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-weight:400;font-style:italic;font-display:swap;
+  src:url(assets/fonts/libre-caslon-text-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-weight:700;font-display:swap;
+  src:url(assets/fonts/libre-caslon-text-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  --ink:#0C0B0A;          /* the ground, and everything printed */
+  --bone:#E4DDCB;         /* book paper */
+  --news:#C9C6BC;         /* photocopy paper */
+  --magenta:#C4187A;      /* overprint, on the ground */
+  --magenta-ink:#9C125F;  /* overprint, on paper */
+  --poster:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --book:"Libre Caslon Text","Iowan Old Style",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink) url(assets/img/cw-contours.webp) 0 0/1100px 1100px;color:var(--bone);
+  font-family:var(--book);font-size:1.0625rem;line-height:1.6}
+body::after{content:"";position:fixed;inset:0;background:url(assets/img/cw-grain.png);opacity:.06;pointer-events:none;z-index:9}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,.slides:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+html[data-lang="en"] [lang="es"],html[data-lang="es"] [lang="en"]{display:none}
+.page{overflow-x:clip}
+.wrap{position:relative;max-width:76rem;margin:0 auto;padding:clamp(1rem,3.2vw,2.5rem) clamp(1rem,4vw,3rem) 3rem}
+
+/* scraps: photocopies of the studio's own maps, cut badly on purpose */
+.scrap{position:absolute;z-index:0;pointer-events:none}
+.scrap img{width:100%;height:100%;object-fit:cover}
+
+.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.fix{margin:0;color:var(--magenta);font-style:italic;font-size:.9375rem;line-height:1.35;transform:rotate(-1.4deg);
+  border:1px solid var(--magenta);padding:.3rem .6rem;background:var(--ink)}
+.langs{display:flex;gap:.25rem;flex:none}
+.langs button{font-family:var(--poster);font-weight:700;font-size:1rem;letter-spacing:.06em;color:var(--bone);background:var(--ink);
+  border:1px solid var(--bone);padding:.2rem .6rem;min-height:2.25rem;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+
+/* the name, cut in three and pasted back a little wrong */
+.hero{position:relative;padding-top:clamp(2rem,6vw,5rem)}
+.hero .s-map{right:-5%;bottom:-1.5rem;width:clamp(10rem,37vw,28rem);aspect-ratio:1000/733;transform:rotate(5deg);
+  clip-path:polygon(3% 8%,58% 0,100% 14%,94% 71%,71% 100%,12% 90%,0 46%)}
+.arc{position:absolute;left:-6%;top:6%;width:112%;height:auto;z-index:1;color:var(--magenta);pointer-events:none}
+h1{position:relative;z-index:2;margin:0;font-family:var(--poster);font-weight:900;text-transform:uppercase;line-height:.84;
+  font-size:clamp(3.3rem,15.6vw,12.5rem);letter-spacing:.005em;color:#F3EEE2}
+h1 .word{position:relative;display:block;width:fit-content}
+h1 .word i{display:block;font-style:normal}
+h1 .word i+i{position:absolute;inset:0}
+h1 .word i:nth-child(1){clip-path:inset(0 -1em 63% -1em);transform:translateX(-.022em)}
+h1 .word i:nth-child(2){clip-path:inset(37% -1em 30% -1em);transform:translateX(.04em)}
+h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.012em)}
+.works{position:relative;z-index:2;display:block;width:fit-content;margin:-.06em 0 0 30%;font-family:var(--poster);font-weight:900;
+  text-transform:uppercase;line-height:.9;font-size:clamp(2.4rem,10.5vw,8.25rem);background:var(--bone);color:var(--ink);
+  padding:.04em .16em .02em;transform:rotate(-2.4deg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* strips of printed text */
+.strip{position:relative;z-index:2;display:block;width:fit-content;max-width:min(100%,33em);margin:0 0 .8rem var(--x,0);
+  background:var(--bone);color:var(--ink);padding:.5em .8em .42em;font-size:clamp(1.0625rem,2.05vw,1.4375rem);line-height:1.4;
+  transform:rotate(var(--r,0deg));clip-path:polygon(0 3%,.6% 0,99.2% 1%,100% 4%,99.5% 97%,98.8% 100%,.4% 99%,0 96%)}
+.strip.news{background:var(--news)}
+.strip.neg{background:var(--ink);color:var(--bone);outline:1px solid var(--bone);outline-offset:-1px;clip-path:none}
+.strip.small{font-size:clamp(.9375rem,1.6vw,1.0625rem)}
+.strip em{font-style:italic}
+.strip b{font-weight:700}
+.box{border:2px solid var(--magenta-ink);padding:0 .2em .03em;margin-right:.04em;white-space:nowrap}
+.k{color:var(--magenta-ink)}
+.strip.neg .k,.strip.neg em{color:#EC5AAB}
+.u{text-decoration:underline;text-decoration-color:var(--magenta-ink);text-decoration-thickness:2px;text-underline-offset:.2em}
+.shout .mag{color:var(--magenta)}
+.strip a{color:var(--magenta-ink)}
+.kind{margin-top:clamp(1.25rem,3vw,2.25rem)}
+
+.pitch{position:relative;margin-top:clamp(3rem,9vw,7.5rem);--step:clamp(.5rem,5vw,4.5rem)}
+.pitch .s-stars{right:-6%;top:-1.5rem;width:clamp(10rem,36vw,27rem);aspect-ratio:1000/490;transform:rotate(-4deg);
+  clip-path:polygon(0 12%,100% 0,96% 88%,40% 100%,6% 74%)}
+.pitch .s-dunes{right:-2%;bottom:2rem;width:clamp(9rem,30vw,22rem);aspect-ratio:900/688;transform:rotate(7deg);
+  clip-path:polygon(10% 0,92% 7%,100% 62%,63% 100%,0 80%)}
+/* a grid laid over ground that did not ask for one */
+.grid{position:absolute;z-index:0;left:-8%;top:34%;width:min(70%,34rem);height:clamp(12rem,36vw,24rem);transform:rotate(-7deg);
+  background:
+    linear-gradient(rgba(228,221,203,.5) 1px,transparent 1px) 0 0/100% 2.25rem,
+    linear-gradient(90deg,rgba(228,221,203,.5) 1px,transparent 1px) 0 0/2.25rem 100%;
+  clip-path:polygon(0 0,100% 6%,88% 100%,7% 92%);pointer-events:none}
+.pitch .big{font-size:clamp(1.25rem,2.9vw,2rem);line-height:1.28}
+.shout{position:relative;z-index:2;margin:clamp(1.75rem,5vw,3.5rem) 0 clamp(1rem,2.5vw,1.75rem);font-family:var(--poster);font-weight:900;
+  text-transform:uppercase;line-height:.9;font-size:clamp(2.5rem,9vw,7rem);color:#F3EEE2;max-width:9.5em}
+.redacted{display:grid;gap:.42em;width:min(100%,24em);padding:.7em .8em}
+.redacted b{display:block;height:.95em;background:var(--ink)}
+.redacted b:nth-child(2){width:86%}
+.redacted b:nth-child(3){width:57%}
+.fornow{position:relative;z-index:2;display:inline-block;margin:.9rem 0 0 var(--step);font-family:var(--poster);font-weight:800;
+  text-transform:uppercase;letter-spacing:.05em;font-size:clamp(1.75rem,5vw,3.25rem);line-height:1;color:var(--magenta);
+  border:3px solid var(--magenta);padding:.14em .4em .1em;transform:rotate(-5deg);background:var(--ink)}
+
+/* the two plates */
+.plates{position:relative;margin-top:clamp(4rem,11vw,9rem)}
+.insets{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,3.5vw,3rem);margin-top:1.25rem}
+.inset{min-width:0;background:var(--bone);color:var(--ink);display:flex;flex-direction:column;transform:rotate(var(--r,0deg));
+  padding:clamp(.5rem,1.2vw,.8rem)}
+.slides{display:flex;min-width:0;aspect-ratio:16/9;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  scrollbar-width:none;background:#000;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.slides.px img{object-fit:contain;image-rendering:pixelated}
+.slides.px img.smooth{image-rendering:auto}
+.ctl{display:flex;align-items:center;justify-content:space-between;margin-top:clamp(.5rem,1.2vw,.8rem)}
+.ctl button{font-family:var(--poster);font-weight:800;font-size:1.5rem;line-height:1;color:var(--bone);background:var(--ink);border:0;
+  width:3rem;height:2.75rem;cursor:pointer}
+.ctl button:disabled{background:none;color:#aaa392;outline:1px solid #aaa392;outline-offset:-1px;cursor:default}
+.ctl .count{font-style:italic;font-size:.9375rem}
+.inset .body{padding:clamp(.9rem,2vw,1.4rem) clamp(.4rem,1.2vw,.8rem) clamp(.6rem,1.4vw,1rem);display:flex;flex-direction:column;gap:.8rem;flex:1}
+.inset h2{margin:0;font-family:var(--poster);font-weight:900;text-transform:uppercase;font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:.9}
+.inset p{margin:0}
+.inset .line{font-size:1.125rem;line-height:1.5}
+.inset .what{font-style:italic;font-size:.9688rem}
+.inset a{color:var(--magenta-ink);font-weight:700}
+.go{margin-top:auto;padding-top:.3rem}
+
+.end{position:relative;margin-top:clamp(4rem,11vw,9rem);min-height:clamp(14rem,34vw,24rem)}
+.end .s-coast{right:-5%;bottom:-1rem;width:clamp(12rem,44vw,34rem);aspect-ratio:900/600;transform:rotate(-3deg);
+  clip-path:polygon(6% 0,100% 10%,95% 100%,22% 94%,0 55%)}
+.end .strip{max-width:min(100%,30em)}
+
+@media (max-width:46rem){
+  .insets{grid-template-columns:minmax(0,1fr)}
+  .works{margin-left:22%}
+  .grid{top:30%}
+}
+@media (prefers-reduced-motion:no-preference){.slides{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="page"><div class="wrap">
+
+  <div class="top">
+    <p class="fix">0° 00′ N, 0° 00′ E<br><span lang="en">(Null Island, by default)</span><span lang="es">(Null Island, por defecto)</span></p>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="scrap s-map"><img src="assets/img/cw-frag-map.png" alt=""></div>
+    <svg class="arc" viewBox="0 0 1200 420" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M0 400C260 250 640 60 1200 20" stroke-width="1.5" stroke-dasharray="14 9"/>
+      <path d="M330 232v36M312 250h36" stroke-width="1.5"/><circle cx="330" cy="250" r="9" stroke-width="1.5"/>
+      <path d="M1010 22v36M992 40h36" stroke-width="1.5"/><circle cx="1010" cy="40" r="9" stroke-width="1.5"/>
+    </svg>
+    <h1>
+      <span class="sr">Cartographia Works</span>
+      <span class="word" aria-hidden="true"><i>Cartographia</i><i>Cartographia</i><i>Cartographia</i></span>
+    </h1>
+    <span class="works" aria-hidden="true">Works</span>
+    <p class="strip news small kind" style="--r:.8deg"><span lang="en">Independent game studio</span><span lang="es">Estudio independiente de videojuegos</span></p>
+  </header>
+
+  <section class="pitch" lang="en">
+    <div class="scrap s-stars"><img src="assets/img/cw-frag-stars.png" alt=""></div>
+    <div class="grid"></div>
+    <p class="strip big" style="--r:-.7deg">Games are <b class="box">systems</b>. Fundamentally.</p>
+    <p class="strip news" style="--r:.6deg;--x:var(--step)">And systems are made of <b class="box">language</b>. Not merely words, but <b class="k">distinctions</b>.</p>
+    <p class="strip" style="--r:-.3deg;--x:calc(var(--step)*2)">Perhaps this is all we ever do: impose distinctions upon an experience that <em class="u">refuses</em> to be neatly divided. We call them rules, meanings, identities, borders. We call the resulting constructions <b class="box"><em>maps</em></b>.</p>
+    <p class="strip neg" style="--r:.9deg;--x:calc(var(--step)*.5)">Cartographia Works is an attempt to draw a few. Not the most precise, certainly not the <em>truest</em>.</p>
+    <p class="strip news" style="--r:-.5deg;--x:calc(var(--step)*1.5)">But what <em>is</em> a map, after all? Coordinates, we tend to say. But those require <b class="k">a world</b> in which position has meaning.</p>
+    <p class="shout">So, coordinates <span class="mag">of what</span>, exactly?</p>
+    <div class="scrap s-dunes"><img src="assets/img/cw-frag-dunes.png" alt=""></div>
+    <div class="strip redacted" style="--r:.5deg" aria-hidden="true"><b></b><b></b><b></b></div>
+    <p class="strip" style="--r:-.6deg;--x:var(--step)">That is a question we would rather leave unanswered.</p>
+    <p class="fornow">For now.</p>
+  </section>
+
+  <section class="pitch" lang="es">
+    <div class="scrap s-stars"><img src="assets/img/cw-frag-stars.png" alt=""></div>
+    <div class="grid"></div>
+    <p class="strip big" style="--r:-.7deg">Los juegos son <b class="box">sistemas</b>. Fundamentalmente.</p>
+    <p class="strip news" style="--r:.6deg;--x:var(--step)">Y los sistemas están hechos de <b class="box">lenguaje</b>. No solo de palabras, sino de <b class="k">distinciones</b>.</p>
+    <p class="strip" style="--r:-.3deg;--x:calc(var(--step)*2)">Quizás esto sea todo lo que hacemos: imponer distinciones sobre una experiencia que <em class="u">se resiste</em> a dividirse limpiamente. Las llamamos reglas, significados, identidades, fronteras. A las construcciones resultantes las llamamos <b class="box"><em>mapas</em></b>.</p>
+    <p class="strip neg" style="--r:.9deg;--x:calc(var(--step)*.5)">Cartographia Works es un intento de dibujar algunos. No los más precisos, ciertamente no los más <em>verdaderos</em>.</p>
+    <p class="strip news" style="--r:-.5deg;--x:calc(var(--step)*1.5)">Pero ¿qué <em>es</em> un mapa, después de todo? Coordenadas, solemos decir. Pero esas requieren <b class="k">un mundo</b> en el que la posición tenga sentido.</p>
+    <p class="shout">Entonces, ¿coordenadas <span class="mag">de qué</span>, exactamente?</p>
+    <div class="scrap s-dunes"><img src="assets/img/cw-frag-dunes.png" alt=""></div>
+    <div class="strip redacted" style="--r:.5deg" aria-hidden="true"><b></b><b></b><b></b></div>
+    <p class="strip" style="--r:-.6deg;--x:var(--step)">Esa es una pregunta que preferimos dejar sin respuesta.</p>
+    <p class="fornow">Por ahora.</p>
+  </section>
+
+  <section class="plates">
+    <p class="strip neg small" style="--r:-.8deg"><span lang="en">Two maps in progress</span><span lang="es">Dos mapas en curso</span></p>
+    <div class="insets">
+      <article class="inset" style="--r:-.5deg">
+        <div class="slides px" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Outer Justice">
+          <img class="smooth" src="assets/img/oj-0.webp" width="1280" height="720" alt="The Outer Justice emblem: a monolith of black stone cut into the letters O and J, lit from inside in red.">
+          <img src="assets/img/oj-tribunal.webp" width="1185" height="541" loading="lazy" alt="The tribunal seen from the judge's desk: a green lamp, scattered files and a closed book; beyond them, empty benches and a stone figure holding scales.">
+          <img src="assets/img/oj-hall.webp" width="1600" height="720" loading="lazy" alt="The Hall: a small tracked robot with a tube screen beside a door, and a grey-haired woman reading at a desk stacked with books, under wide windows full of stars.">
+          <img src="assets/img/oj-case.webp" width="1568" height="706" loading="lazy" alt="A case file open on the Trial tab: a brief on a green tube at the left, the two parties' arguments on paper under a brass balance.">
+        </div>
+        <div class="ctl">
+          <button type="button" data-dir="-1" aria-label="Previous image">‹</button>
+          <span class="count" aria-live="polite">1 / 4</span>
+          <button type="button" data-dir="1" aria-label="Next image">›</button>
+        </div>
+        <div class="body">
+          <h2>Outer Justice</h2>
+          <p class="line">
+            <span lang="en">A tribunal at the centre of a star system. Everyone agrees that you are the judge; it is the last thing they agree on. The files pile up regardless.</span>
+            <span lang="es">Un tribunal en el centro de un sistema estelar. Todos coinciden en que el juez eres tú; es lo último en lo que coinciden. Los expedientes se apilan igual.</span>
+          </p>
+          <p class="what">
+            <span lang="en">A judicial simulator for Android. Demo coming soon to Play Store.</span>
+            <span lang="es">Un simulador judicial para Android. Demo próximamente en Play Store.</span>
+          </p>
+          <p class="go"><a href="outer-justice/"><span lang="en">Enter Outer Justice</span><span lang="es">Entrar a Outer Justice</span></a></p>
+        </div>
+      </article>
+
+      <article class="inset" style="--r:.6deg">
+        <div class="slides" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Kingdom of None">
+          <img src="assets/img/kon-0.webp" width="1116" height="628" alt="Kingdom of None, lettered in gold over green smoke on a dark ground.">
+          <img src="assets/img/kon-1.webp" width="1280" height="720" loading="lazy" alt="Run map of a desert territory: camps and caravan trails scattered across yellow dunes.">
+          <img src="assets/img/kon-2.webp" width="1280" height="720" loading="lazy" alt="Run map of an archipelago territory: green islands and harbours in turquoise water.">
+          <img src="assets/img/kon-3.webp" width="1280" height="720" loading="lazy" alt="Painted coast: sea stacks and cliffs over turquoise water.">
+          <img src="assets/img/kon-4.webp" width="1280" height="720" loading="lazy" alt="Cards: the item Sharp Knife, the two combat cards it adds, Tear and Stab, and three cutting impacts in the hand.">
+          <img src="assets/img/kon-5.webp" width="1280" height="720" loading="lazy" alt="Painted vaults under water-light, a shaft of teal falling from above.">
+          <img src="assets/img/kon-6.webp" width="1200" height="675" loading="lazy" alt="In-game: a settlement in 3D, two figures on a dirt road beside a timber house, the interface panel at the left.">
+          <img src="assets/img/kon-7.webp" width="1280" height="720" loading="lazy" alt="Painted plain: a path through wheat towards thatched huts, a white city far on the horizon.">
+          <img src="assets/img/kon-8.webp" width="1200" height="675" loading="lazy" alt="In-game: the reputation screen, rows of painted shields in a worn bronze frame.">
+        </div>
+        <div class="ctl">
+          <button type="button" data-dir="-1" aria-label="Previous image">‹</button>
+          <span class="count" aria-live="polite">1 / 9</span>
+          <button type="button" data-dir="1" aria-label="Next image">›</button>
+        </div>
+        <div class="body">
+          <h2>Kingdom of None</h2>
+          <p class="line">
+            <span lang="en">Beneath the continent runs a stone that whispers yes. Four peoples heard it, and each heard something else. Hence the kingdom; hence, of none.</span>
+            <span lang="es">Bajo el continente corre una piedra que susurra que sí. Cuatro pueblos la oyeron, y cada uno oyó otra cosa. De ahí el reino; de ahí, de nadie.</span>
+          </p>
+          <p class="what">
+            <span lang="en">A dark political fantasy RPG, PC first. In development.</span>
+            <span lang="es">Un RPG de fantasía política oscura, primero en PC. En desarrollo.</span>
+          </p>
+          <p class="go"><a href="https://tomas22becerra-bit.github.io/kingdom-of-none.html"><span lang="en">Enter Kingdom of None</span><span lang="es">Entrar a Kingdom of None</span></a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="end">
+    <div class="scrap s-coast"><img src="assets/img/cw-frag-coast.png" alt=""></div>
+    <p class="strip news small" style="--r:.5deg">
+      <span lang="en">Cartographia Works is a human–machine collaboration. Tomás Becerra writes, designs and directs. Claude, an AI model made by Anthropic, handles the technical implementation and argues back about the worlds.</span>
+      <span lang="es">Cartographia Works es una colaboración entre humano y máquina. Tomás Becerra escribe, diseña y dirige. Claude, un modelo de IA de Anthropic, se ocupa de la implementación técnica y lleva la contraria sobre los mundos.</span>
+    </p>
+    <p class="strip small" style="--r:-.7deg;--x:clamp(.5rem,4vw,3rem)">
+      <a href="https://tomas22becerra-bit.github.io/"><span lang="en">Tomás Becerra, portfolio and CV</span><span lang="es">Tomás Becerra, portfolio y CV</span></a><br>
+      <a href="mailto:tomas22becerra@gmail.com">tomas22becerra@gmail.com</a>
+    </p>
+    <p class="strip neg small" style="--r:.4deg">
+      <em><span lang="en">Scale undetermined. A 1:1 edition was considered and found impractical.</span><span lang="es">Escala indeterminada. Se consideró una edición 1:1 y resultó impráctica.</span></em><br>
+      © 2026 Cartographia Works
+    </p>
+  </footer>
+
+</div></div>
+<script>
+(function(){
+  var root=document.documentElement,btns=document.querySelectorAll('.langs button');
+  function set(l,save){
+    root.setAttribute('data-lang',l);root.setAttribute('lang',l);
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
+    if(save){try{localStorage.setItem('cw-lang',l)}catch(e){}}
+  }
+  var saved=null;try{saved=localStorage.getItem('cw-lang')}catch(e){}
+  set(saved||((navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en'),false);
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set,true)})});
+
+  document.querySelectorAll('.inset').forEach(function(card){
+    var s=card.querySelector('.slides'),n=s.children.length,count=card.querySelector('.count'),
+        prev=card.querySelector('[data-dir="-1"]'),next=card.querySelector('[data-dir="1"]');
+    function at(){return Math.round(s.scrollLeft/s.clientWidth)}
+    function show(){var i=at();count.textContent=(i+1)+' / '+n;prev.disabled=i<=0;next.disabled=i>=n-1}
+    function go(d){var i=Math.max(0,Math.min(n-1,at()+d));s.scrollTo({left:i*s.clientWidth})}
+    prev.addEventListener('click',function(){go(-1)});next.addEventListener('click',function(){go(1)});
+    s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+    var t;s.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(show,60)},{passive:true});
+    show();
+  });
+})();
+</script>
+</body>
+</html>
