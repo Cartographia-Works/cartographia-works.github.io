@@ -36,6 +36,10 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink) url(assets/img/cw-contours.webp) 0 0/1100px 1100px;color:var(--bone);
   font-family:var(--book);font-size:1.0625rem;line-height:1.6}
+/* the ground, alive: the same contours, drawn live by the GPU (cw-contours.webp stays as the fallback) */
+.ground{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block;pointer-events:none;
+  opacity:0;transition:opacity 1.4s ease}
+.ground.on{opacity:1}
 body::after{content:"";position:fixed;inset:0;background:url(assets/img/cw-grain.png);opacity:.06;pointer-events:none;z-index:9}
 img{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -58,8 +62,12 @@ html[data-lang="en"] [lang="es"],html[data-lang="es"] [lang="en"]{display:none}
 
 /* the name, cut in three and pasted back a little wrong */
 .hero{position:relative;padding-top:clamp(2rem,6vw,5rem)}
-.hero .s-map{right:-5%;bottom:-1.5rem;width:clamp(10rem,37vw,28rem);aspect-ratio:1000/733;transform:rotate(5deg);
+.hero .s-map{right:-5%;bottom:-1.5rem;width:clamp(12rem,46vw,36rem);aspect-ratio:1000/733;transform:rotate(5deg);
   clip-path:polygon(3% 8%,58% 0,100% 14%,94% 71%,71% 100%,12% 90%,0 46%)}
+.hero .s-court{left:40%;bottom:-9.5rem;width:clamp(7rem,22vw,17rem);aspect-ratio:330/300;transform:rotate(-5deg);
+  clip-path:polygon(0 6%,88% 0,100% 70%,60% 100%,5% 90%)}
+.pitch .s-peaks{right:-4%;top:43%;width:clamp(9rem,27vw,20rem);aspect-ratio:900/688;transform:rotate(-8deg);
+  clip-path:polygon(12% 0,100% 15%,90% 100%,0 82%)}
 .arc{position:absolute;left:-6%;top:6%;width:112%;height:auto;z-index:1;color:var(--magenta);pointer-events:none}
 h1{position:relative;z-index:2;margin:0;font-family:var(--poster);font-weight:900;text-transform:uppercase;line-height:.84;
   font-size:clamp(3.3rem,15.6vw,12.5rem);letter-spacing:.005em;color:#F3EEE2}
@@ -69,6 +77,8 @@ h1 .word i+i{position:absolute;inset:0}
 h1 .word i:nth-child(1){clip-path:inset(0 -1em 63% -1em);transform:translateX(-.022em)}
 h1 .word i:nth-child(2){clip-path:inset(37% -1em 30% -1em);transform:translateX(.04em)}
 h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.012em)}
+/* every piece printed from its own plate: cyan, magenta, yellow, or the bare paper */
+h1 .word .c0{color:#27A9CE}h1 .word .c1{color:#E0288C}h1 .word .c2{color:#EBC523}h1 .word .c3{color:#F3EEE2}
 .works{position:relative;z-index:2;display:block;width:fit-content;margin:-.06em 0 0 30%;font-family:var(--poster);font-weight:900;
   text-transform:uppercase;line-height:.9;font-size:clamp(2.4rem,10.5vw,8.25rem);background:var(--bone);color:var(--ink);
   padding:.04em .16em .02em;transform:rotate(-2.4deg)}
@@ -93,11 +103,11 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
   text-transform:uppercase;letter-spacing:.035em;font-size:clamp(1.5rem,3.7vw,2.5rem);line-height:1;padding:.32em .55em .26em}
 
 .pitch{position:relative;margin-top:clamp(3rem,9vw,7.5rem);--step:clamp(.5rem,5vw,4.5rem)}
-.pitch .s-stars{right:-6%;top:-1.5rem;width:clamp(10rem,36vw,27rem);aspect-ratio:1000/490;transform:rotate(-4deg);
+.pitch .s-stars{right:-6%;top:-1.5rem;width:clamp(12rem,44vw,34rem);aspect-ratio:1000/490;transform:rotate(-4deg);
   clip-path:polygon(0 12%,100% 0,96% 88%,40% 100%,6% 74%)}
-.pitch .s-isles{left:-7%;top:17%;width:clamp(9rem,31vw,23rem);aspect-ratio:900/688;transform:rotate(-6deg);
+.pitch .s-isles{left:-7%;top:15%;width:clamp(11rem,39vw,30rem);aspect-ratio:900/688;transform:rotate(-6deg);
   clip-path:polygon(4% 9%,70% 0,100% 30%,90% 96%,28% 100%,0 60%)}
-.pitch .s-dunes{right:-2%;bottom:2rem;width:clamp(9rem,30vw,22rem);aspect-ratio:900/688;transform:rotate(7deg);
+.pitch .s-dunes{right:-2%;bottom:2rem;width:clamp(11rem,38vw,29rem);aspect-ratio:900/688;transform:rotate(7deg);
   clip-path:polygon(10% 0,92% 7%,100% 62%,63% 100%,0 80%)}
 /* a grid laid over ground that did not ask for one */
 .grid{position:absolute;z-index:0;left:-8%;top:34%;width:min(70%,34rem);height:clamp(12rem,36vw,24rem);transform:rotate(-7deg);
@@ -118,7 +128,7 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
 
 /* the two plates */
 .plates{position:relative;margin-top:clamp(4rem,11vw,9rem)}
-.plates .s-sky{right:-5%;top:-7.5rem;width:clamp(9rem,29vw,21rem);aspect-ratio:900/688;transform:rotate(8deg);
+.plates .s-sky{right:-5%;top:-10rem;width:clamp(11rem,37vw,28rem);aspect-ratio:900/688;transform:rotate(8deg);
   clip-path:polygon(0 18%,55% 0,100% 22%,93% 100%,18% 88%)}
 .insets{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,3.5vw,3rem);margin-top:1.25rem}
 .inset{min-width:0;background:var(--bone);color:var(--ink);display:flex;flex-direction:column;transform:rotate(var(--r,0deg));
@@ -143,9 +153,9 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
 .go{margin-top:auto;padding-top:.3rem}
 
 .end{position:relative;margin-top:clamp(4rem,11vw,9rem);min-height:clamp(14rem,34vw,24rem)}
-.end .s-coast{right:-5%;bottom:-1rem;width:clamp(12rem,44vw,34rem);aspect-ratio:900/600;transform:rotate(-3deg);
+.end .s-coast{right:-5%;bottom:-1rem;width:clamp(14rem,50vw,40rem);aspect-ratio:900/600;transform:rotate(-3deg);
   clip-path:polygon(6% 0,100% 10%,95% 100%,22% 94%,0 55%)}
-.end .s-valley{left:-8%;top:-6.5rem;width:clamp(9rem,32vw,24rem);aspect-ratio:900/688;transform:rotate(4deg);
+.end .s-valley{left:-8%;top:-9rem;width:clamp(11rem,40vw,31rem);aspect-ratio:900/688;transform:rotate(4deg);
   clip-path:polygon(8% 0,96% 12%,100% 78%,52% 100%,0 70%)}
 .end .strip{max-width:min(100%,30em)}
 
@@ -155,9 +165,21 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
   .grid{top:30%}
 }
 @media (prefers-reduced-motion:no-preference){.slides{scroll-behavior:smooth}}
+/* things get pasted on, one at a time */
+.js .strip,.js .shout,.js .inset,.js .scrap,.js .fornow{opacity:0;transition:opacity .45s ease,translate .55s cubic-bezier(.2,.9,.2,1),scale .55s cubic-bezier(.2,.9,.2,1)}
+.js .strip,.js .shout,.js .inset{translate:0 1.4rem}
+.js .scrap{scale:.93}
+.js .fornow{scale:1.7;transition-duration:.28s}
+.js .in{opacity:1!important;translate:0 0!important;scale:1!important}
+.js h1 .word i{animation:cut .8s cubic-bezier(.2,.9,.2,1) both}
+.js h1 .word i:nth-child(1){--from:-.6em}.js h1 .word i:nth-child(2){--from:.7em;animation-delay:.08s}.js h1 .word i:nth-child(3){--from:-.4em;animation-delay:.16s}
+@keyframes cut{from{opacity:0;translate:var(--from) 0}to{opacity:1;translate:0 0}}
+.js .works{animation:drop .5s .45s cubic-bezier(.2,.9,.2,1) both}
+@keyframes drop{from{opacity:0;scale:1.35}to{opacity:1;scale:1}}
 </style>
 </head>
 <body>
+<canvas class="ground" aria-hidden="true"></canvas>
 <div class="page"><div class="wrap">
 
   <div class="top">
@@ -169,7 +191,8 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
   </div>
 
   <header class="hero">
-    <div class="scrap s-map"><img src="assets/img/cw-frag-map.png" alt=""></div>
+    <div class="scrap s-map"><img src="assets/img/cw-frag-map.webp" alt=""></div>
+    <div class="scrap s-court"><img src="assets/img/cw-frag-court.webp" alt=""></div>
     <svg class="arc" viewBox="0 0 1200 420" fill="none" stroke="currentColor" aria-hidden="true">
       <path d="M0 400C260 250 640 60 1200 20" stroke-width="1.5" stroke-dasharray="14 9"/>
       <path d="M330 232v36M312 250h36" stroke-width="1.5"/><circle cx="330" cy="250" r="9" stroke-width="1.5"/>
@@ -177,15 +200,15 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
     </svg>
     <h1>
       <span class="sr">Cartographia Works</span>
-      <span class="word" aria-hidden="true"><i>Cartographia</i><i>Cartographia</i><i>Cartographia</i></span>
+      <span class="word" aria-hidden="true"><i><span class="c2">C</span><span class="c0">a</span><span class="c2">r</span><span class="c3">t</span><span class="c0">o</span><span class="c1">g</span><span class="c3">r</span><span class="c0">a</span><span class="c2">p</span><span class="c3">h</span><span class="c0">i</span><span class="c3">a</span></i><i><span class="c0">C</span><span class="c1">a</span><span class="c0">r</span><span class="c2">t</span><span class="c3">o</span><span class="c0">g</span><span class="c1">r</span><span class="c2">a</span><span class="c3">p</span><span class="c1">h</span><span class="c2">i</span><span class="c0">a</span></i><i><span class="c1">C</span><span class="c2">a</span><span class="c3">r</span><span class="c0">t</span><span class="c1">o</span><span class="c2">g</span><span class="c0">r</span><span class="c3">a</span><span class="c1">p</span><span class="c0">h</span><span class="c1">i</span><span class="c2">a</span></i></span>
     </h1>
     <span class="works" aria-hidden="true">Works</span>
     <p class="strip kind" style="--r:.8deg"><span lang="en">Independent game studio</span><span lang="es">Estudio independiente de videojuegos</span></p>
   </header>
 
   <section class="pitch" lang="en">
-    <div class="scrap s-stars"><img src="assets/img/cw-frag-stars.png" alt=""></div>
-    <div class="scrap s-isles"><img src="assets/img/cw-frag-isles.png" alt=""></div>
+    <div class="scrap s-stars"><img src="assets/img/cw-frag-stars.webp" alt=""></div>
+    <div class="scrap s-isles"><img src="assets/img/cw-frag-isles.webp" alt=""></div>
     <div class="grid"></div>
     <p class="strip big" style="--r:-.7deg">Games are <b class="box">systems</b>. Fundamentally.</p>
     <p class="strip news" style="--r:.6deg;--x:var(--step)">And systems are made of <b class="box">language</b>. Not merely words, but <b class="k">distinctions</b>.</p>
@@ -193,15 +216,16 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
     <p class="strip neg" style="--r:.9deg;--x:calc(var(--step)*.5)">Cartographia Works is an attempt to draw a few. Not the most precise, certainly not the <em>truest</em>.</p>
     <p class="strip news" style="--r:-.5deg;--x:calc(var(--step)*1.5)">But what <em>is</em> a map, after all? Coordinates, we tend to say. But those require <b class="k">a world</b> in which position has meaning.</p>
     <p class="shout">So, coordinates <span class="mag">of what</span>, exactly?</p>
-    <div class="scrap s-dunes"><img src="assets/img/cw-frag-dunes.png" alt=""></div>
+    <div class="scrap s-peaks"><img src="assets/img/cw-frag-peaks.webp" alt=""></div>
+    <div class="scrap s-dunes"><img src="assets/img/cw-frag-dunes.webp" alt=""></div>
     <div class="strip redacted" style="--r:.5deg" aria-hidden="true"><b></b><b></b><b></b></div>
     <p class="strip" style="--r:-.6deg;--x:var(--step)">That is a question we would rather leave unanswered.</p>
     <p class="fornow">For now.</p>
   </section>
 
   <section class="pitch" lang="es">
-    <div class="scrap s-stars"><img src="assets/img/cw-frag-stars.png" alt=""></div>
-    <div class="scrap s-isles"><img src="assets/img/cw-frag-isles.png" alt=""></div>
+    <div class="scrap s-stars"><img src="assets/img/cw-frag-stars.webp" alt=""></div>
+    <div class="scrap s-isles"><img src="assets/img/cw-frag-isles.webp" alt=""></div>
     <div class="grid"></div>
     <p class="strip big" style="--r:-.7deg">Los juegos son <b class="box">sistemas</b>. Fundamentalmente.</p>
     <p class="strip news" style="--r:.6deg;--x:var(--step)">Y los sistemas están hechos de <b class="box">lenguaje</b>. No solo de palabras, sino de <b class="k">distinciones</b>.</p>
@@ -209,14 +233,15 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
     <p class="strip neg" style="--r:.9deg;--x:calc(var(--step)*.5)">Cartographia Works es un intento de dibujar algunos. No los más precisos, ciertamente no los más <em>verdaderos</em>.</p>
     <p class="strip news" style="--r:-.5deg;--x:calc(var(--step)*1.5)">Pero ¿qué <em>es</em> un mapa, después de todo? Coordenadas, solemos decir. Pero esas requieren <b class="k">un mundo</b> en el que la posición tenga sentido.</p>
     <p class="shout">Entonces, ¿coordenadas <span class="mag">de qué</span>, exactamente?</p>
-    <div class="scrap s-dunes"><img src="assets/img/cw-frag-dunes.png" alt=""></div>
+    <div class="scrap s-peaks"><img src="assets/img/cw-frag-peaks.webp" alt=""></div>
+    <div class="scrap s-dunes"><img src="assets/img/cw-frag-dunes.webp" alt=""></div>
     <div class="strip redacted" style="--r:.5deg" aria-hidden="true"><b></b><b></b><b></b></div>
     <p class="strip" style="--r:-.6deg;--x:var(--step)">Esa es una pregunta que preferimos dejar sin respuesta.</p>
     <p class="fornow">Por ahora.</p>
   </section>
 
   <section class="plates">
-    <div class="scrap s-sky"><img src="assets/img/cw-frag-sky.png" alt=""></div>
+    <div class="scrap s-sky"><img src="assets/img/cw-frag-sky.webp" alt=""></div>
     <p class="strip neg small" style="--r:-.8deg"><span lang="en">Two maps in progress</span><span lang="es">Dos mapas en curso</span></p>
     <div class="insets">
       <article class="inset" style="--r:-.5deg">
@@ -279,8 +304,8 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
   </section>
 
   <footer class="end">
-    <div class="scrap s-valley"><img src="assets/img/cw-frag-valley.png" alt=""></div>
-    <div class="scrap s-coast"><img src="assets/img/cw-frag-coast.png" alt=""></div>
+    <div class="scrap s-valley"><img src="assets/img/cw-frag-valley.webp" alt=""></div>
+    <div class="scrap s-coast"><img src="assets/img/cw-frag-coast.webp" alt=""></div>
     <p class="strip news small" style="--r:.5deg">
       <span lang="en">Cartographia Works is a human–machine collaboration. Tomás Becerra writes, designs and directs. Claude, an AI model made by Anthropic, handles the technical implementation and argues back about the worlds.</span>
       <span lang="es">Cartographia Works es una colaboración entre humano y máquina. Tomás Becerra escribe, diseña y dirige. Claude, un modelo de IA de Anthropic, se ocupa de la implementación técnica y lleva la contraria sobre los mundos.</span>
@@ -308,6 +333,18 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
   set(saved||((navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en'),false);
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set,true)})});
 
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    root.classList.add('js');var q=0,last=0;
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;io.unobserve(e.target);
+        var now=performance.now();q=now-last>500?0:q+1;last=now;
+        setTimeout(function(){e.target.classList.add('in')},q*150);
+      });
+    },{threshold:.2,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.strip,.shout,.inset,.scrap,.fornow').forEach(function(el){io.observe(el)});
+  }
+
   document.querySelectorAll('.inset').forEach(function(card){
     var s=card.querySelector('.slides'),n=s.children.length,count=card.querySelector('.count'),
         prev=card.querySelector('[data-dir="-1"]'),next=card.querySelector('[data-dir="1"]');
@@ -319,6 +356,102 @@ h1 .word i:nth-child(3){clip-path:inset(70% -1em 0 -1em);transform:translateX(-.
     var t;s.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(show,60)},{passive:true});
     show();
   });
+})();
+</script>
+<script>
+/* The ground, alive. A height field that keeps folding into itself; we draw its contour lines.
+   Tuning: SPEED (how fast everything drifts), SIZE (how big the shapes are, in CSS px), LEVELS (how many lines),
+   TINT (0 = grey lines, 1 = full colour). */
+(function(){
+  var SPEED=1.6,SIZE=560,LEVELS=6.0,TINT=0.34;
+  var cv=document.querySelector('.ground');
+  if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var gl=null;try{gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'})}catch(e){}
+  if(!gl||!gl.getExtension('OES_standard_derivatives'))return;
+  var hi=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);
+  var prec=hi&&hi.precision>0?'highp':'mediump';
+
+  var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var fs=[
+'#extension GL_OES_standard_derivatives : enable',
+'precision '+prec+' float;',
+'uniform vec2 uRes;uniform float uScale,uScroll,uTime;',
+'const float SIZE='+SIZE.toFixed(1)+',LEVELS='+LEVELS.toFixed(2)+',TINT='+TINT.toFixed(2)+';',
+/* 3D simplex noise: Ian McEwan, Stefan Gustavson (Ashima Arts), MIT licence */
+'vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}',
+'vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}',
+'float sn(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);',
+' vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;',
+' vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;',
+' i=m289(i);vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));',
+' float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);',
+' vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);',
+' vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));',
+' vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;',
+' vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);',
+' vec4 nm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=nm.x;p1*=nm.y;p2*=nm.z;p3*=nm.w;',
+' vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;',
+' return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}',
+'void main(){',
+/* position in page CSS pixels, so the ground scrolls with the page like the old image did */
+' vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uScale;',
+' vec2 c=uRes/uScale*.5;',
+' float t=uTime;',
+' float breathe=1.+.16*sin(t*.23)+.07*sin(t*.61+1.3);',           /* the whole field swells and shrinks */
+' vec2 p=((px-c)*breathe+c+vec2(0.,uScroll))/SIZE;',
+' vec2 q=vec2(sn(vec3(p*.62,t*.050)),sn(vec3(p*.62+vec2(5.2,1.3),t*.050)));',
+' vec2 r=vec2(sn(vec3(p*.9+1.6*q+vec2(1.7,9.2),t*.071)),sn(vec3(p*.9+1.6*q+vec2(8.3,2.8),t*.071)));',
+' float h=sn(vec3(p+.85*r+vec2(t*.02,-t*.013),t*.043))+.28*sn(vec3(p*2.0+.6*r,t*.067));',  /* folded, drifting, merging */
+' float v=h*LEVELS-t*.09;',                                         /* levels creep: rings open and close */
+' float fw=max(fwidth(v),1e-4);',
+' float d=abs(fract(v+.5)-.5)/fw;',                                 /* distance to the nearest line, in pixels */
+' float idx=floor(v+.5);float major=1.-step(.5,mod(idx,4.));',
+' float w=mix(1.05,1.8,major)*uScale;',
+' float a=clamp(w*.5-d+.5,0.,1.)*mix(.36,.64,major);',
+' a*=1.-smoothstep(.22,.5,fw);',                                    /* fade where lines would crowd into mush */
+' vec3 ground=vec3(.047,.043,.039);vec3 grey=vec3(.56,.535,.49);',
+/* a faint oil-slick tint: each line takes a hue from its level, its place and the clock, and the hues keep sliding */
+' float hue=idx*.11+t*.045+dot(p,vec2(.07,.05))+.25*h;',
+' vec3 iri=.5+.5*cos(6.28318*(hue+vec3(.55,.88,.15)));',
+' vec3 ink=mix(grey,iri*.85+.1,TINT*mix(.8,1.,major));',
+' gl_FragColor=vec4(mix(ground,ink,a),1.);',
+'}'].join('\n');
+
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s}
+  var v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);if(!v||!f)return;
+  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+  gl.useProgram(pr);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var uRes=gl.getUniformLocation(pr,'uRes'),uScale=gl.getUniformLocation(pr,'uScale'),
+      uScroll=gl.getUniformLocation(pr,'uScroll'),uTime=gl.getUniformLocation(pr,'uTime');
+
+  var scale=1,lost=false;
+  function size(){
+    var w=cv.clientWidth,h=cv.clientHeight;
+    scale=Math.min(window.devicePixelRatio||1,1.5);
+    var cap=1.8e6;if(w*h*scale*scale>cap)scale=Math.sqrt(cap/(w*h));  /* keep phones and 4K screens cool */
+    var W=Math.round(w*scale),H=Math.round(h*scale);
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+    gl.viewport(0,0,W,H);
+  }
+  var t0=performance.now()-Math.random()*2e5,last=0,first=true;   /* every visit starts on a different map */
+  function frame(now){
+    if(lost)return;
+    requestAnimationFrame(frame);
+    if(now-last<22)return;last=now;                                   /* ~45 fps is plenty for something this slow */
+    size();
+    gl.uniform2f(uRes,cv.width,cv.height);gl.uniform1f(uScale,scale);
+    gl.uniform1f(uScroll,window.scrollY||window.pageYOffset||0);
+    gl.uniform1f(uTime,(now-t0)/1000*SPEED);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(first){first=false;cv.classList.add('on')}
+  }
+  cv.addEventListener('webglcontextlost',function(e){lost=true;cv.classList.remove('on')});
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
